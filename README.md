@@ -108,6 +108,14 @@ Each coder also filled in an attacker profile for every document (`data/attacker
 
 For every full code, Kimi K3 and GLM-5.3 were asked what each cited clause does against the step (prevent, detect, limit, respond or nothing) and whether the clauses together would have stopped it (`data/full_code_functions.csv`). The two models saw the step, the quoted words of the clauses and the coder's reason, but not the standard itself. A full code counts as stopping its step when every model that gave a valid answer says so.
 
+### How the models and the route were chosen
+
+The models, and the way the requests reached them, were chosen by test.
+
+- `claude-opus-5-5`, the newest Anthropic model when the study began, was the first choice for coder B and the adjudicator. Its safeguards stopped it on most of the attack events, while the same requests went through on `claude-opus-4-8`, so coder B and the adjudicator moved to `claude-opus-4-8` on 8 November 2026. `claude-fable-5-2` was released on 9 November, during the coding, and took the adjudications that the filter had refused, with a stated defensive purpose.
+- Before any open-weight model coded a pair, three were tested on 40 pairs that `claude-opus-4-8` had coded as coder B. Kimi K3 returned 40 valid answers and agreed with `claude-opus-4-8` on coverage in all 40. GLM-5.3 returned 40 valid answers, 37 of them in agreement. DeepSeek V4.1 Flash returned 36 valid answers and four quotes that were not in the document. On the same pairs the two Anthropic coders agreed in 36 of 40. Kimi K3 therefore became the coder for refused requests and GLM-5.3 the third coder.
+- Three ways of sending the requests were compared in the pilot: Anthropic's Message Batches API, single calls of Claude Code in non-interactive mode (`claude -p`), and workflow agents. The workflow agents wrote about three times as much and cost about four times as much per pair, so the coding ran on the Batch API and then on `claude -p`. On 100 pilot pairs the Batch API and `claude -p` agreed on coverage with an alpha of 0.82 for each coder.
+
 ### How far the coding can be trusted
 
 Two coders who agree by chance alone prove nothing, so agreement is reported as Krippendorff's alpha (Krippendorff, 2018). Alpha is 1 when two coders always agree and 0 when they agree no more often than chance would produce. By convention 0.80 counts as reliable and values from 0.667 to 0.80 as good enough for tentative conclusions only (`data/agreement.csv`).
